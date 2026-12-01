@@ -2896,16 +2896,16 @@ object PaymentCompleteControllerSpec {
         debitCardJourney = TestJourneys.NiEuVatOss.journeyAfterSucceedDebitWebPayment,
         creditCardJourney = TestJourneys.NiEuVatOss.journeyAfterSucceedCreditWebPayment,
         englishSummaryRowsDebitCard = List(
-          "Client" -> "Test Client",
           "Tax"    -> "VAT One Stop Shop Union scheme",
           "Date"   -> "2 November 2027",
+          "Client" -> "Test Client",
           "Amount" -> "£12.34"
         ),
         maybeWelshSummaryRowsDebitCard = None,
         englishSummaryRowsCreditCard = List(
-          "Client"                           -> "Test Client",
           "Tax"                              -> "VAT One Stop Shop Union scheme",
           "Date"                             -> "2 November 2027",
+          "Client"                           -> "Test Client",
           "Amount paid to HMRC"              -> "£12.34",
           "Card fee (9.97%), non-refundable" -> "£1.23",
           "Total paid"                       -> "£13.57"
@@ -2942,16 +2942,16 @@ object PaymentCompleteControllerSpec {
         debitCardJourney = TestJourneys.NiEuVatIoss.journeyAfterSucceedDebitWebPayment,
         creditCardJourney = TestJourneys.NiEuVatIoss.journeyAfterSucceedCreditWebPayment,
         englishSummaryRowsDebitCard = List(
-          "Client" -> "Test Client",
           "Tax"    -> "VAT Import One Stop Shop",
           "Date"   -> "2 November 2027",
+          "Client" -> "Test Client",
           "Amount" -> "£12.34"
         ),
         maybeWelshSummaryRowsDebitCard = None,
         englishSummaryRowsCreditCard = List(
-          "Client"                           -> "Test Client",
           "Tax"                              -> "VAT Import One Stop Shop",
           "Date"                             -> "2 November 2027",
+          "Client"                           -> "Test Client",
           "Amount paid to HMRC"              -> "£12.34",
           "Card fee (9.97%), non-refundable" -> "£1.23",
           "Total paid"                       -> "£13.57"

@@ -212,10 +212,6 @@ object PaymentCompleteController {
           )
         )
 
-      case _ => Seq.empty[SummaryListRow]
-    }
-
-    val clientNameRows: Seq[SummaryListRow] = journey.journeySpecificData match {
       case JsdNiEuVatOss(_, _, _, _, Some(clientName)) =>
         Seq(
           SummaryListRow(
@@ -233,12 +229,11 @@ object PaymentCompleteController {
         )
 
       case _ => Seq.empty[SummaryListRow]
-
     }
 
     val amountRows = buildAmountsSummaryListRow(journey)
 
-    clientNameRows ++ consistentRows ++ taxSpecificRows ++ amountRows
+    consistentRows ++ taxSpecificRows ++ amountRows
   }
 
   def buildAmountsSummaryListRow(journey: Journey[JourneySpecificData])(implicit messages: Messages): Seq[SummaryListRow] = {
