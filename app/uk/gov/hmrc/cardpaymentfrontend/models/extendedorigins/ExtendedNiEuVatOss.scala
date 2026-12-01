@@ -42,17 +42,9 @@ object ExtendedNiEuVatOss extends ExtendedOrigin {
         val vrn    = jsd.vrn.canonicalizedValue
         val period = jsd.period
         Some(
-          Seq(
-            CheckYourAnswersRow(
-              titleMessageKey = "check-your-details.NiEuVatOss.vat-number",
-              value = Seq(vrn),
-              changeLink = None
-            ),
-            CheckYourAnswersRow(
-              titleMessageKey = "check-your-details.NiEuVatOss.tax-year",
-              value = Seq(displayCalendarQuarterAndYear(period)),
-              changeLink = None
-            )
+          jsd.clientName.map(name => CheckYourAnswersRow("check-your-details.NiEuVatOss.client-name", Seq(name.value), None)).toList ++ Seq(
+            CheckYourAnswersRow("check-your-details.NiEuVatOss.vat-number", Seq(vrn), None),
+            CheckYourAnswersRow("check-your-details.NiEuVatOss.tax-year", Seq(displayCalendarQuarterAndYear(period)), None)
           )
         )
       case _                  => None
@@ -60,7 +52,7 @@ object ExtendedNiEuVatOss extends ExtendedOrigin {
   }
 
   override def openBankingOriginSpecificSessionData: JourneySpecificData => Option[OriginSpecificSessionData] = {
-    case j: JsdNiEuVatOss => Some(NiEuVatOssSessionData(j.vrn, j.period))
+    case j: JsdNiEuVatOss => Some(NiEuVatOssSessionData(j.vrn, j.period, j.clientName))
     case _                => throw new RuntimeException("Incorrect origin found")
   }
 
