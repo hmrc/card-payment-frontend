@@ -1419,7 +1419,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatOss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(0)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(1)
       assertRow(returnPeriodRow, "Client", "Test Client", None, None)
     }
 
@@ -1443,7 +1443,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatIoss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(0)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(1)
       assertRow(returnPeriodRow, "Client", "Test Client", None, None)
     }
 
