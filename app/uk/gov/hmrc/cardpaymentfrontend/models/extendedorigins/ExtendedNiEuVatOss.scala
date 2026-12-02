@@ -42,10 +42,10 @@ object ExtendedNiEuVatOss extends ExtendedOrigin {
         val vrn    = jsd.vrn.canonicalizedValue
         val period = jsd.period
         Some(
-          jsd.clientName.map(name => CheckYourAnswersRow("check-your-details.NiEuVatOss.client-name", Seq(name.value), None)).toList ++ Seq(
+          Seq(
             CheckYourAnswersRow("check-your-details.NiEuVatOss.vat-number", Seq(vrn), None),
             CheckYourAnswersRow("check-your-details.NiEuVatOss.tax-year", Seq(displayCalendarQuarterAndYear(period)), None)
-          )
+          ) ++ jsd.clientName.map(name => CheckYourAnswersRow("check-your-details.NiEuVatOss.client-name", Seq(name.value), None)).toList
         )
       case _                  => None
     }

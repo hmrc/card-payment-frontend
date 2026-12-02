@@ -1001,7 +1001,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatOss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(3)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(2)
       assertRow(returnPeriodRow, "Return period", "October to December 2024", None, None)
     }
 
@@ -1023,7 +1023,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatIoss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(3)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(2)
       assertRow(returnPeriodRow, "Return period", "June 2024", None, None)
     }
 
@@ -1411,7 +1411,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatOss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(2)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(1)
       assertRow(returnPeriodRow, "VAT Number", "101747641", None, None)
     }
 
@@ -1419,7 +1419,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatOss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(1)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(3)
       assertRow(returnPeriodRow, "Client", "Test Client", None, None)
     }
 
@@ -1435,7 +1435,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatIoss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(2)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(1)
       assertRow(returnPeriodRow, "IOSS Number", "IM1234567890", None, None)
     }
 
@@ -1443,7 +1443,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.NiEuVatIoss.journeyBeforeBeginWebPayment)
       val result          = systemUnderTest.renderPage(fakeRequest())
       val document        = Jsoup.parse(contentAsString(result))
-      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(1)
+      val returnPeriodRow = document.select(".govuk-summary-list__row").asScala.toList(3)
       assertRow(returnPeriodRow, "Client", "Test Client", None, None)
     }
 
