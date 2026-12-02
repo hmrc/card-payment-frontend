@@ -2898,12 +2898,14 @@ object PaymentCompleteControllerSpec {
         englishSummaryRowsDebitCard = List(
           "Tax"    -> "VAT One Stop Shop Union scheme",
           "Date"   -> "2 November 2027",
+          "Client" -> "Test Client",
           "Amount" -> "£12.34"
         ),
         maybeWelshSummaryRowsDebitCard = None,
         englishSummaryRowsCreditCard = List(
           "Tax"                              -> "VAT One Stop Shop Union scheme",
           "Date"                             -> "2 November 2027",
+          "Client"                           -> "Test Client",
           "Amount paid to HMRC"              -> "£12.34",
           "Card fee (9.97%), non-refundable" -> "£1.23",
           "Total paid"                       -> "£13.57"
@@ -2942,12 +2944,14 @@ object PaymentCompleteControllerSpec {
         englishSummaryRowsDebitCard = List(
           "Tax"    -> "VAT Import One Stop Shop",
           "Date"   -> "2 November 2027",
+          "Client" -> "Test Client",
           "Amount" -> "£12.34"
         ),
         maybeWelshSummaryRowsDebitCard = None,
         englishSummaryRowsCreditCard = List(
           "Tax"                              -> "VAT Import One Stop Shop",
           "Date"                             -> "2 November 2027",
+          "Client"                           -> "Test Client",
           "Amount paid to HMRC"              -> "£12.34",
           "Card fee (9.97%), non-refundable" -> "£1.23",
           "Total paid"                       -> "£13.57"

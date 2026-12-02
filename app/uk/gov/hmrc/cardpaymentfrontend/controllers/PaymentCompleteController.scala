@@ -212,6 +212,22 @@ object PaymentCompleteController {
           )
         )
 
+      case JsdNiEuVatOss(_, _, _, _, Some(clientName)) =>
+        Seq(
+          SummaryListRow(
+            key = Key(Text(messages("payment-complete.summary-list.client-name"))),
+            value = Value(Text(clientName.value))
+          )
+        )
+
+      case JsdNiEuVatIoss(_, _, _, _, Some(clientName)) =>
+        Seq(
+          SummaryListRow(
+            key = Key(Text(messages("payment-complete.summary-list.client-name"))),
+            value = Value(Text(clientName.value))
+          )
+        )
+
       case _ => Seq.empty[SummaryListRow]
     }
 
