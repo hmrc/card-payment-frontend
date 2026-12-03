@@ -18,7 +18,7 @@ package uk.gov.hmrc.cardpaymentfrontend.services
 
 import com.google.inject.{Inject, Singleton}
 import uk.gov.hmrc.cardpaymentfrontend.connectors.PaymentsBasketConnector
-import uk.gov.hmrc.http.HeaderCarrier
+import uk.gov.hmrc.http.*
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -31,10 +31,8 @@ class PaymentsBasketService @Inject() (
     paymentsBasketConnector
       .sendBasketReferenceToEtmp(basketReference)
       .map { response =>
-        if (response.status == 201)
-          Right(())
-        else
-          Left(s"Failed to notify ETMP for basket reference $basketReference. Status: ${response.status}")
+        if HttpErrorFunctions.is2xx(response.status) then Right(())
+        else Left(s"Failed to notify ETMP for basket reference $basketReference. Status: ${response.status}")
       }
 
 }

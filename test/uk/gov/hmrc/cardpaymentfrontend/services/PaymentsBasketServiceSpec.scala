@@ -26,9 +26,18 @@ class PaymentsBasketServiceSpec extends ItSpec {
 
   "PaymentsBasketService" - {
     "notifyEtmpIfBasket" - {
-      "should return Right(()) when the ETMP notification is successful" in {
+      "should return Right(()) when the ETMP notification is successful with 201" in {
         val basketReference = "XBKT123456789"
-        PaymentsBasketStub.notifyEtmp(basketReference)
+        PaymentsBasketStub.notifyEtmp(basketReference, status = 201)
+
+        implicit val hc: HeaderCarrier = HeaderCarrier()
+        val result                     = systemUnderTest.notifyEtmpIfBasket(basketReference).futureValue
+        result shouldBe Right(())
+      }
+
+      "should return Right(()) when the ETMP notification is successful with 202" in {
+        val basketReference = "XBKT123456789"
+        PaymentsBasketStub.notifyEtmp(basketReference, status = 202)
 
         implicit val hc: HeaderCarrier = HeaderCarrier()
         val result                     = systemUnderTest.notifyEtmpIfBasket(basketReference).futureValue
