@@ -45,7 +45,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
 
   override def beforeEach(): Unit = {
     super.beforeEach()
-    PaymentsBasketStub.notifyEtmp("XBKT123456789")
+    PaymentsBasketStub.notifyEtmp("XBKT123456789", status = 201)
     ()
   }
 
@@ -1666,7 +1666,7 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
     "[SecuritiesTransferTax] should not render the payment reference in first row" - {
 
       "when reference is a basket reference" in {
-        PaymentsBasketStub.notifyEtmp("XBKT123456789")
+        PaymentsBasketStub.notifyEtmp("XBKT123456789", status = 201)
         PayApiStub.stubForFindBySessionId2xx(TestJourneys.SecuritiesTransferTax.journeyBeforeBeginWebPayment)
         val result       = systemUnderTest.renderPage(fakeRequest(TestJourneys.SecuritiesTransferTax.journeyBeforeBeginWebPayment._id))
         val document     = Jsoup.parse(contentAsString(result))

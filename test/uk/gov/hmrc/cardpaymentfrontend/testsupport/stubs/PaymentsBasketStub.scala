@@ -20,7 +20,7 @@ import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 
 object PaymentsBasketStub {
-  def notifyEtmp(basketReference: String, status: Int = 201): StubMapping = stubFor(
+  def notifyEtmp(basketReference: String, status: Int): StubMapping = stubFor(
     post(urlEqualTo(s"/payments-basket/etmp/basket-notification/$basketReference"))
       .willReturn(aResponse().withStatus(status))
   )
