@@ -408,17 +408,83 @@ class EmailServiceSpec extends ItSpec with TableDrivenPropertyChecks {
         if (cardType == "credit") j.journeyAfterSucceedCreditWebPayment else j.journeyAfterSucceedDebitWebPayment
 
       s"when origin is ${origin.entryName}, card type is $cardType in $lang" in {
-        val expectedResult: EmailParameters = EmailParameters(
+        val expectedClientName: Option[String] = journey.journeySpecificData match {
+          case _: JsdNiEuVatIoss => Some("Test Client")
+          case _: JsdNiEuVatOss  => Some("Test Client")
+          case _                 => None
+        }
+        val expectedResult: EmailParameters    = EmailParameters(
           taxType = taxType,
           taxReference = taxReference,
           paymentReference = "Some-transaction-ref",
           amountPaid = "12.34",
           commission = commission,
-          totalPaid = totalPaid
+          totalPaid = totalPaid,
+          clientName = expectedClientName
         )
 
         systemUnderTest.buildEmailParameters(journey)(request) shouldBe expectedResult
       }
+    }
+
+    "for JsdNiEuVatOss with clientName Some" in {
+      val journey                         = TestJourneys.NiEuVatOss.journeyAfterSucceedDebitWebPayment
+      val expectedResult: EmailParameters = EmailParameters(
+        taxType = "VAT One Stop Shop Union scheme",
+        taxReference = "ending with 1Q424",
+        paymentReference = "Some-transaction-ref",
+        amountPaid = "12.34",
+        commission = None,
+        totalPaid = None,
+        clientName = Some("Test Client")
+      )
+
+      systemUnderTest.buildEmailParameters(journey)(fakeRequest) shouldBe expectedResult
+    }
+
+    "for JsdNiEuVatOss with clientName Some and credit card (with commission)" in {
+      val journey                         = TestJourneys.NiEuVatOss.journeyAfterSucceedCreditWebPayment
+      val expectedResult: EmailParameters = EmailParameters(
+        taxType = "VAT One Stop Shop Union scheme",
+        taxReference = "ending with 1Q424",
+        paymentReference = "Some-transaction-ref",
+        amountPaid = "12.34",
+        commission = Some("1.23"),
+        totalPaid = Some("13.57"),
+        clientName = Some("Test Client")
+      )
+
+      systemUnderTest.buildEmailParameters(journey)(fakeRequest) shouldBe expectedResult
+    }
+
+    "for JsdNiEuVatIoss with clientName Some" in {
+      val journey                         = TestJourneys.NiEuVatIoss.journeyAfterSucceedDebitWebPayment
+      val expectedResult: EmailParameters = EmailParameters(
+        taxType = "VAT Import One Stop Shop",
+        taxReference = "ending with M0624",
+        paymentReference = "Some-transaction-ref",
+        amountPaid = "12.34",
+        commission = None,
+        totalPaid = None,
+        clientName = Some("Test Client")
+      )
+
+      systemUnderTest.buildEmailParameters(journey)(fakeRequest) shouldBe expectedResult
+    }
+
+    "for JsdNiEuVatIoss with clientName Some and credit card (with commission)" in {
+      val journey                         = TestJourneys.NiEuVatIoss.journeyAfterSucceedCreditWebPayment
+      val expectedResult: EmailParameters = EmailParameters(
+        taxType = "VAT Import One Stop Shop",
+        taxReference = "ending with M0624",
+        paymentReference = "Some-transaction-ref",
+        amountPaid = "12.34",
+        commission = Some("1.23"),
+        totalPaid = Some("13.57"),
+        clientName = Some("Test Client")
+      )
+
+      systemUnderTest.buildEmailParameters(journey)(fakeRequest) shouldBe expectedResult
     }
 
     implementedOrigins
@@ -502,7 +568,8 @@ class EmailServiceSpec extends ItSpec with TableDrivenPropertyChecks {
               paymentReference = "Some-transaction-ref",
               amountPaid = "12.34",
               commission = None,
-              totalPaid = None
+              totalPaid = None,
+              clientName = None
             ),
             force = false
           )
@@ -525,7 +592,8 @@ class EmailServiceSpec extends ItSpec with TableDrivenPropertyChecks {
               paymentReference = "Some-transaction-ref",
               amountPaid = "12.34",
               commission = None,
-              totalPaid = None
+              totalPaid = None,
+              clientName = None
             ),
             force = false
           )
@@ -550,7 +618,8 @@ class EmailServiceSpec extends ItSpec with TableDrivenPropertyChecks {
               paymentReference = "Some-transaction-ref",
               amountPaid = "12.34",
               commission = Some("1.23"),
-              totalPaid = Some("13.57")
+              totalPaid = Some("13.57"),
+              clientName = None
             ),
             force = false
           )
