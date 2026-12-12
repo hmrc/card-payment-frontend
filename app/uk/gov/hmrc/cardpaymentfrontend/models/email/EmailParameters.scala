@@ -24,7 +24,8 @@ final case class EmailParameters(
   paymentReference: String,
   amountPaid:       String,
   commission:       Option[String],
-  totalPaid:        Option[String]
+  totalPaid:        Option[String],
+  clientName:       Option[String]
 )
 
 @SuppressWarnings(Array("org.wartremover.warts.Any"))

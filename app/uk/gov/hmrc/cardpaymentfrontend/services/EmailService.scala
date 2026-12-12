@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.cardpaymentfrontend.services
 
-import payapi.cardpaymentjourney.model.journey.{Journey, JourneySpecificData}
+import payapi.cardpaymentjourney.model.journey.{Journey, JourneySpecificData, JsdNiEuVatIoss, JsdNiEuVatOss}
 import payapi.corcommon.model.AmountInPence
 import play.api.Logging
 import play.api.i18n.{Messages, MessagesApi}
@@ -75,6 +75,11 @@ class EmailService @Inject() (
     val messages: Messages             = request.messages
     val extendedOrigin: ExtendedOrigin = journey.origin.lift(appConfig)
     val maybeCommission                = journey.getCommissionInPence
+    val maybeClientName                = journey.journeySpecificData match {
+      case jsd: JsdNiEuVatIoss => jsd.clientName
+      case jsd: JsdNiEuVatOss  => jsd.clientName
+      case _                   => None
+    }
 
     EmailParameters(
       taxType = messages(extendedOrigin.emailTaxTypeMessageKey),
@@ -82,7 +87,8 @@ class EmailService @Inject() (
       paymentReference = journey.getTransactionReference.value,
       amountPaid = journey.getAmountInPence.formatInDecimal,
       commission = if (hasCardFees(maybeCommission)) maybeCommission.map(_.formatInDecimal) else None,
-      totalPaid = if (hasCardFees(maybeCommission)) maybeCommission.map(commission => (journey.getAmountInPence + commission).formatInDecimal) else None
+      totalPaid = if (hasCardFees(maybeCommission)) maybeCommission.map(commission => (journey.getAmountInPence + commission).formatInDecimal) else None,
+      clientName = maybeClientName.map(_.value)
     )
   }
 
