@@ -65,6 +65,20 @@ class CheckYourAnswersControllerSpec extends ItSpec with TableDrivenPropertyChec
       status(result) shouldBe Status.OK
     }
 
+    "Back link goes to the billing address page for all origins" in {
+      TestHelpers.implementedOrigins.foreach { origin =>
+        withClue(s"[${origin.entryName}] ") {
+          val journey  = TestHelpers.deriveTestDataFromOrigin(origin).journeyBeforeBeginWebPayment
+          PayApiStub.stubForFindBySessionId2xx(journey)
+          val result   = systemUnderTest.renderPage(FakeRequest().withSessionId().withAddressInSession(cryptoService, journey._id))
+          val backLink = Jsoup.parse(contentAsString(result)).select(".govuk-back-link")
+          backLink.size() shouldBe 1
+          backLink.text() shouldBe "Back"
+          backLink.attr("href") shouldBe routes.AddressController.renderPage.url
+        }
+      }
+    }
+
     "should render the page with the language toggle" in {
       PayApiStub.stubForFindBySessionId2xx(TestJourneys.PfSa.journeyBeforeBeginWebPayment)
       val result                       = systemUnderTest.renderPage(fakeRequest())
