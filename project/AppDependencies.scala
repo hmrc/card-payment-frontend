@@ -4,7 +4,7 @@ import sbt.*
 object AppDependencies {
 
   private val payApiCorVersion = "1.332.0"
-  private val bootstrapVersion = "10.9.0"
+  private val bootstrapVersion = "10.10.0"
   private val enumeratumVersion = "1.9.9"
 
   val compile: Seq[ModuleID] = Seq[ModuleID](
