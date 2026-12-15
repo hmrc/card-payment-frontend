@@ -50,7 +50,7 @@ class EmailConnectorSpec extends ItSpec {
       val emailRequest = EmailRequest(
         to = List(EmailAddress("test@email.com")),
         templateId = "payment_successful",
-        parameters = EmailParameters("Self Assessment", "ending with 2564K", "transaction-reference", "1,000", None, None),
+        parameters = EmailParameters("Self Assessment", "ending with 2564K", "transaction-reference", "1,000", None, None, None),
         force = false
       )
 
