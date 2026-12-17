@@ -15,23 +15,28 @@
  *@
 
 @import uk.gov.hmrc.cardpaymentfrontend.actions.JourneyRequest
+@import uk.gov.hmrc.cardpaymentfrontend.config.AppConfig
 @import uk.gov.hmrc.cardpaymentfrontend.models.Link
 @import uk.gov.hmrc.cardpaymentfrontend.views.html.Layout
-@import uk.gov.hmrc.govukfrontend.views.Aliases.Button
+@import uk.gov.hmrc.govukfrontend.views.Aliases.{BackLink, Button}
 @import uk.gov.hmrc.govukfrontend.views.html.components.{FormWithCSRF, GovukButton}
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
 
 @this(
     govukButton: GovukButton,
     layout: Layout,
-    formWithCSRF: FormWithCSRF
+    formWithCSRF: FormWithCSRF,
+    appConfig: AppConfig
 )
 
 @(links: Seq[Link])(implicit journeyRequest: JourneyRequest[?], messages: Messages)
 
 @heading = @{messages("card-fees.heading")}
 
-@layout(pageTitle = Some(heading),     journeyRequest = Some(journeyRequest)
+@layout(
+    pageTitle = Some(heading),
+    journeyRequest = Some(journeyRequest),
+    backLinkOverride = Some(BackLink(s"${appConfig.payFrontendBaseUrl}/details/card-payment/return"))
 ) {
 
     <h1 class = "govuk-heading-l govuk-!-margin-bottom-6">@heading</h1>
