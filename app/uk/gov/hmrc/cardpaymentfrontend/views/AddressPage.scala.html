@@ -20,7 +20,7 @@
 @import uk.gov.hmrc.cardpaymentfrontend.models.{Address, Country}
 @import uk.gov.hmrc.cardpaymentfrontend.util.SafeEquals.EqualsOps
 @import uk.gov.hmrc.cardpaymentfrontend.views.html.Layout
-@import uk.gov.hmrc.govukfrontend.views.Aliases.{Button, ErrorSummary, Input, Text}
+@import uk.gov.hmrc.govukfrontend.views.Aliases.{BackLink, Button, ErrorSummary, Input, Text}
 @import uk.gov.hmrc.govukfrontend.views.Implicits.{RichInput, RichSelect}
 @import uk.gov.hmrc.govukfrontend.views.html.components.*
 @import uk.gov.hmrc.govukfrontend.views.html.components.implicits.RichFormErrors
@@ -149,7 +149,16 @@
 }
 }
 
-@layout(pageTitle = Some(heading), maybeForm = Some(form), journeyRequest = Some(journeyRequest)
+@layout(
+    pageTitle = Some(heading),
+    maybeForm = Some(form),
+    journeyRequest = Some(journeyRequest),
+    backLinkOverride =
+        if (journeyRequest.journey.origin === Origins.BcPngr || journeyRequest.journey.origin === Origins.Mib) {
+            None
+        } else {
+            Some(BackLink(uk.gov.hmrc.cardpaymentfrontend.controllers.routes.EmailAddressController.renderPage.url))
+        }
 ) {
     @if(form.hasErrors) {
         @errorSummary(ErrorSummary(errorList =

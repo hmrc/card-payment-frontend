@@ -117,11 +117,11 @@ class EmailAddressControllerSpec extends ItSpec {
       }
 
       "render the page with a back link" in {
-        val result   = systemUnderTest.renderPage(fakeGetRequest)
+        val result   = systemUnderTest.renderPage(fakeGetRequest.withHeaders("Referer" -> routes.CheckYourAnswersController.renderPage.url))
         val document = Jsoup.parse(contentAsString(result))
         val backLink = document.select(".govuk-back-link")
         backLink.text() shouldBe "Back"
-        backLink.attr("href") shouldBe "#"
+        backLink.attr("href") shouldBe routes.FeesController.renderPage.url
       }
 
       "render the page with a back link in welsh" in {
@@ -129,7 +129,7 @@ class EmailAddressControllerSpec extends ItSpec {
         val document = Jsoup.parse(contentAsString(result))
         val backLink = document.select(".govuk-back-link")
         backLink.text() shouldBe "Yn ôl"
-        backLink.attr("href") shouldBe "#"
+        backLink.attr("href") shouldBe routes.FeesController.renderPage.url
       }
 
       "render the page with a text field" in {
@@ -330,6 +330,7 @@ class EmailAddressControllerSpec extends ItSpec {
         val validFormData = ("email-address", "notALegitEmail")
         val result        = systemUnderTest.submit(fakePostRequest(validFormData))
         status(result) shouldBe Status.BAD_REQUEST
+        Jsoup.parse(contentAsString(result)).select(".govuk-back-link").attr("href") shouldBe routes.FeesController.renderPage.url
       }
 
       "should return the correct Title when Error invalid email address submitted" in {

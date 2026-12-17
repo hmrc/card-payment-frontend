@@ -18,7 +18,7 @@
 @import uk.gov.hmrc.cardpaymentfrontend.forms.EmailAddressForm
 @import uk.gov.hmrc.cardpaymentfrontend.models.EmailAddress
 @import uk.gov.hmrc.cardpaymentfrontend.views.html.Layout
-@import uk.gov.hmrc.govukfrontend.views.Aliases.{Button, ErrorSummary, Hint, Input, Label}
+@import uk.gov.hmrc.govukfrontend.views.Aliases.{BackLink, Button, ErrorSummary, Hint, Input, Label}
 @import uk.gov.hmrc.govukfrontend.views.Implicits.{RichFormErrors, RichInput}
 @import uk.gov.hmrc.govukfrontend.views.html.components.{FormWithCSRF, GovukButton, GovukErrorSummary, GovukInput}
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Text
@@ -37,7 +37,11 @@
 
 @key = @{EmailAddressForm.emailAddressKey}
 
-@layout(pageTitle = Some(heading), maybeForm = Some(form),     journeyRequest = Some(journeyRequest)
+@layout(
+    pageTitle = Some(heading),
+    maybeForm = Some(form),
+    journeyRequest = Some(journeyRequest),
+    backLinkOverride = Some(BackLink(uk.gov.hmrc.cardpaymentfrontend.controllers.routes.FeesController.renderPage.url))
 ) {
 
     @if(form.hasErrors) { @errorSummary(ErrorSummary(errorList = form.errors.asTextErrorLinks, title = Text(messages("error.there-is-a-problem")))) }

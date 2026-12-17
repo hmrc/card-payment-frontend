@@ -62,6 +62,21 @@ class AddressControllerSpec extends ItSpec {
         document.select("html").hasClass("govuk-template") shouldBe true withClue "no govuk template"
       }
 
+      "back link override to email address page" in {
+        val result   = systemUnderTest.renderPage(fakeGetRequest.withHeaders("Referer" -> routes.CheckYourAnswersController.renderPage.url))
+        val backLink = Jsoup.parse(contentAsString(result)).select(".govuk-back-link")
+        backLink.attr("href") shouldBe routes.EmailAddressController.renderPage.url
+      }
+
+      "use browser back when address is the first page - for MIB and BcPngr" in {
+        Seq(TestJourneys.Mib.journeyBeforeBeginWebPayment, TestJourneys.BcPngr.journeyBeforeBeginWebPayment).foreach { journey =>
+          PayApiStub.stubForFindBySessionId2xx(journey)
+          val result   = systemUnderTest.renderPage(fakeGetRequest)
+          val backLink = Jsoup.parse(contentAsString(result)).select(".govuk-back-link")
+          backLink.attr("href") shouldBe "#"
+        }
+      }
+
       "show the language toggle" in {
         val result                       = systemUnderTest.renderPage(fakeGetRequest)
         val document                     = Jsoup.parse(contentAsString(result))
@@ -586,6 +601,7 @@ class AddressControllerSpec extends ItSpec {
         )
         val result  = systemUnderTest.submit(fakePostRequest(address: _*))
         status(result) shouldBe Status.BAD_REQUEST
+        Jsoup.parse(contentAsString(result)).select(".govuk-back-link").attr("href") shouldBe routes.EmailAddressController.renderPage.url
       }
 
     }
