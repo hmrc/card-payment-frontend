@@ -63,7 +63,7 @@ class AddressControllerSpec extends ItSpec {
       }
 
       "back link override to email address page" in {
-        val result   = systemUnderTest.renderPage(fakeGetRequest.withHeaders("Referer" -> routes.CheckYourAnswersController.renderPage.url))
+        val result   = systemUnderTest.renderPage(fakeGetRequest)
         val backLink = Jsoup.parse(contentAsString(result)).select(".govuk-back-link")
         backLink.attr("href") shouldBe routes.EmailAddressController.renderPage.url
       }

@@ -81,6 +81,13 @@ class FeesControllerSpec extends ItSpec {
         document.select(".govuk-service-navigation__service-name").select("a").attr("href") shouldBe "http://localhost:9056/pay"
       }
 
+      "Back button takes user back to CAWTP via return endpoint" in {
+        PayApiStub.stubForFindBySessionId2xx(TestJourneys.PfSa.journeyBeforeBeginWebPayment)
+        val result   = systemUnderTest.renderPage(fakeRequest)
+        val backLink = Jsoup.parse(contentAsString(result)).select(".govuk-back-link")
+        backLink.attr("href") shouldBe "http://localhost:9056/pay/details/card-payment/return"
+      }
+
       "for origin PfSa" - {
 
         "render the static content correctly" in {

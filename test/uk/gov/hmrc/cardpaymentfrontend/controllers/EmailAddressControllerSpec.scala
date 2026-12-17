@@ -117,7 +117,7 @@ class EmailAddressControllerSpec extends ItSpec {
       }
 
       "render the page with a back link" in {
-        val result   = systemUnderTest.renderPage(fakeGetRequest.withHeaders("Referer" -> routes.CheckYourAnswersController.renderPage.url))
+        val result   = systemUnderTest.renderPage(fakeGetRequest)
         val document = Jsoup.parse(contentAsString(result))
         val backLink = document.select(".govuk-back-link")
         backLink.text() shouldBe "Back"

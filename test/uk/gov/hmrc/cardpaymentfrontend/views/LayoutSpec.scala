@@ -81,23 +81,25 @@ class LayoutSpec extends ItSpec {
   "render page with a back link" in {
     val fakeRequest = FakeRequest("GET", "/card-fees").withSessionId()
 
+    PayApiStub.stubForFindBySessionId2xx(TestJourneys.PfSa.journeyBeforeBeginWebPayment)
     val result   = feesController.renderPage(fakeRequest)
     val document = Jsoup.parse(contentAsString(result))
 
     val backLinkElement = document.select(".govuk-back-link").first()
     backLinkElement.text() shouldBe "Back"
-    backLinkElement.attr("href") shouldBe "#"
+    backLinkElement.attr("href") shouldBe "http://localhost:9056/pay/details/card-payment/return"
   }
 
   "render page with a back link in welsh" in {
     val fakeRequestInWelsh = FakeRequest("GET", "/card-fees").withSessionId().withLangWelsh()
 
+    PayApiStub.stubForFindBySessionId2xx(TestJourneys.PfSa.journeyBeforeBeginWebPayment)
     val result   = feesController.renderPage(fakeRequestInWelsh)
     val document = Jsoup.parse(contentAsString(result))
 
     val backLink = document.select(".govuk-back-link")
     backLink.text() shouldBe "Yn ôl"
-    backLink.attr("href") shouldBe "#"
+    backLink.attr("href") shouldBe "http://localhost:9056/pay/details/card-payment/return"
   }
 
   "HMRC Technical Issue Helper is present" in {
